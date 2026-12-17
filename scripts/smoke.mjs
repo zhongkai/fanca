@@ -62,7 +62,7 @@ try {
     await click('打开我的仓库')
     await page.locator('.compose').waitFor()
     await page.locator('header button').click()
-    await click('添加运行时')
+    await page.getByRole('dialog').getByRole('button', { name: '添加运行时', exact: true }).click()
     await page.getByPlaceholder('My Agent').fill('Local Writer')
     await page.getByPlaceholder('程序名或绝对路径').fill(process.execPath)
     await page
