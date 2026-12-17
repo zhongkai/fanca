@@ -1,0 +1,28 @@
+appId: io.github.zhongkai.fanca
+productName: Fanca
+directories:
+  output: release
+files:
+  - dist/**/*
+  - LICENSE
+icon: dist/icon.png
+asar: true
+npmRebuild: false
+artifactName: Fanca-${version}-${os}-${arch}.${ext}
+mac:
+  category: public.app-category.developer-tools
+  target: [dmg, zip]
+  identity: "-"
+  hardenedRuntime: false
+  notarize: false
+win:
+  target: nsis
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+linux:
+  category: Development
+  target: [AppImage, deb]
+  maintainer: zhongkai <637147+zhongkai@users.noreply.github.com>
+  synopsis: A desktop workbench for coding agents
