@@ -1,7 +1,7 @@
 {
   "name": "fanca",
   "productName": "Fanca",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A local desktop workbench for comparing, steering and reviewing coding agents.",
   "author": "zhongkai",
   "license": "MIT",

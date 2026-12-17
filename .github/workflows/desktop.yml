@@ -100,10 +100,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          for suffix in mac-arm64.dmg mac-arm64.zip mac-x64.dmg mac-x64.zip win-x64.exe linux-x64.AppImage linux-x64.deb; do
-            test -s "Fanca-${GITHUB_REF_NAME#v}-$suffix"
+          for suffix in mac-arm64.dmg mac-arm64.zip mac-x64.dmg mac-x64.zip win-x64.exe linux-x86_64.AppImage linux-amd64.deb; do
+            file="Fanca-${GITHUB_REF_NAME#v}-$suffix"
+            if [[ ! -s "$file" ]]; then
+              echo "::error::Missing or empty file $file"
+              ls -lh
+              exit 1
+            fi
           done
           sha256sum Fanca-* > SHA256SUMS
+          sha256sum --check SHA256SUMS
           gh release create "$GITHUB_REF_NAME" Fanca-* SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --verify-tag --title "Fanca ${GITHUB_REF_NAME}" \
             --notes "Desktop builds for macOS, Windows and Linux. macOS uses an ad hoc signature without notarization. Windows installers are unsigned. Verify your download against SHA256SUMS. Git is required." \
